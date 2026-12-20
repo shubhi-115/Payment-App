@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PNB Payment Record Mockup</title>
+    <style>
+      :root {
+        --pnb-red: #b71c1c;
+        --pnb-red-dark: #8f1212;
+        --pnb-green: #2e7d32;
+        --bg: #f7f2f0;
+        --card: #ffffff;
+        --muted: #5b5b5b;
+        --line: #ebdddd;
+        --shadow: 0 12px 30px rgba(70, 10, 10, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(180deg, #f8f4f3 0%, #f0f3f1 100%);
+        color: #1d1d1d;
+      }
+
+      .topbar {
+        background: linear-gradient(90deg, var(--pnb-red) 0%, var(--pnb-red-dark) 100%);
+        color: white;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        font-size: 24px;
+      }
+
+      .tagline {
+        font-weight: 700;
+        font-size: 18px;
+        color: #f9f3ca;
+      }
+
+      .page-wrap {
+        max-width: 1400px;
+        margin: 28px auto;
+        padding: 0 20px;
+      }
+
+      .two-panel {
+        display: grid;
+        grid-template-columns: 1.05fr 1.3fr;
+        gap: 26px;
+      }
+
+      .panel {
+        background: var(--card);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(183, 28, 28, 0.08);
+        padding: 22px;
+      }
+
+      .panel h2 {
+        margin: 0 0 18px;
+        color: var(--pnb-red);
+        font-size: 28px;
+      }
+
+      .green-banner {
+        background: linear-gradient(90deg, var(--pnb-green), #3f9c49);
+        color: white;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 18px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      input, select, textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        background: #fff;
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      .invoice-box {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        background: #fffaf9;
+      }
+
+      .invoice-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .invoice-header strong {
+        font-size: 18px;
+        color: var(--pnb-red);
+      }
+
+      .add-btn, .save-btn, .upload-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .add-btn {
+        background: #f8e8e8;
+        color: var(--pnb-red);
+      }
+
+      .save-btn {
+        background: linear-gradient(90deg, var(--pnb-red), var(--pnb-red-dark));
+        color: white;
+        width: 100%;
+        margin-top: 22px;
+      }
+
+      .upload-btn {
+        background: #eef6ee;
+        color: var(--pnb-green);
+        border: 1px solid #cfe7d0;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .table-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .searchbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .searchbar input {
+        flex: 1;
+      }
+
+      .search-btn {
+        background: var(--pnb-red);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid #f0e2e2;
+        font-size: 13px;
+      }
+
+      th {
+        background: #f9eaea;
+        color: var(--pnb-red);
+        font-weight: 700;
+      }
+
+      .pdf-box {
+        margin-top: 18px;
+        background: #f8f8f8;
+        border: 1px dashed #d7c0c0;
+        border-radius: 12px;
+        min-height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-weight: 700;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .small-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      @media (max-width: 980px) {
+        .two-panel { grid-template-columns: 1fr; }
+        .form-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">PNB PAYMENT RECORD</div>
+      <div class="tagline">Go Green. Save Earth.</div>
+    </div>
+
+    <div class="page-wrap">
+      <div class="two-panel">
+        <div class="panel">
+          <h2>Page 1: Entry</h2>
+
+          <div class="green-banner">Go Green. Save Earth.</div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Payment Note No</label>
+              <input type="text" value="PN-2026-0042" />
+            </div>
+
+            <div class="field">
+              <label>Date of Submitting</label>
+              <input type="date" value="2026-11-02" />
+            </div>
+
+            <div class="field">
+              <label>Note Type</label>
+              <select>
+                <option>Capital Expenditure</option>
+                <option>Revenue Expenditure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Entered By</label>
+              <input type="text" value="Rakesh Sharma" />
+            </div>
+
+            <div class="field">
+              <label>Created Date</label>
+              <input type="date" value="2026-11-02" />
+            </div>
+
+            <div class="field">
+              <label>Modified Date</label>
+              <input type="date" value="2026-11-02" />
+            </div>
+
+            <div class="field full">
+              <label>Details</label>
+              <textarea>Payment note for office equipment and software purchase.</textarea>
+            </div>
+
+            <div class="field full">
+              <label>Modified By</label>
+              <input type="text" value="Rakesh Sharma" />
+            </div>
+          </div>
+
+          <div class="invoice-box">
+            <div class="invoice-header">
+              <strong>Invoices</strong>
+              <button class="add-btn">+ Add Invoice</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>PO No</label>
+                <input type="text" value="PO-1189" />
+              </div>
+              <div class="field">
+                <label>Invoice No</label>
+                <input type="text" value="INV-8890" />
+              </div>
+              <div class="field full">
+                <label>Amount</label>
+                <input type="text" value="₹ 28,500.00" />
+              </div>
+            </div>
+          </div>
+
+          <button class="save-btn">Save Payment Note</button>
+          <button class="upload-btn">Upload Excel Sheet</button>
+        </div>
+
+        <div class="panel table-panel">
+          <h2>Page 2: Records</h2>
+
+          <div class="searchbar">
+            <input type="text" value="Search by note no, invoice, detail..." />
+            <button class="search-btn">Search</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Note No</th>
+                <th>Type</th>
+                <th>Details</th>
+                <th>Invoice No</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>02 Nov 2026</td>
+                <td>PN-2026-0042</td>
+                <td>Capital Expenditure</td>
+                <td>Office equipment</td>
+                <td>INV-8890</td>
+                <td>₹ 28,500</td>
+              </tr>
+              <tr>
+                <td>01 Nov 2026</td>
+                <td>PN-2026-0039</td>
+                <td>Revenue Expenditure</td>
+                <td>Maintenance work</td>
+                <td>INV-7701</td>
+                <td>₹ 12,300</td>
+              </tr>
+              <tr>
+                <td>28 Oct 2026</td>
+                <td>PN-2026-0034</td>
+                <td>Capital Expenditure</td>
+                <td>Software license renewal</td>
+                <td>INV-6434</td>
+                <td>₹ 49,000</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pdf-box">
+            PDF note preview<br />
+            uploaded payment note document
+          </div>
+          <div class="small-note">Preview only. All other fields remain read-only in the summary view.</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

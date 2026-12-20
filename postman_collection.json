@@ -1,0 +1,66 @@
+{
+  "info": {
+    "_postman_id": "payment-record-api-collection",
+    "name": "Payment Record API",
+    "description": "Local API collection for the PaymentRecordProject backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Payment Notes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5000/api/paymentnotes"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Payment Note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateOfSubmitting\": \"2026-11-03T00:00:00Z\",\n  \"paymentNoteNo\": \"PN-1001\",\n  \"noteType\": \"Capital Expenditure\",\n  \"details\": \"Office purchase\",\n  \"enteredBy\": \"Rahul\",\n  \"createdDate\": \"2026-11-03T00:00:00Z\",\n  \"invoices\": [\n    {\n      \"poNo\": \"PO-101\",\n      \"invoiceNo\": \"INV-901\",\n      \"amount\": 25000\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:5000/api/paymentnotes"
+      },
+      "response": []
+    },
+    {
+      "name": "Upload Excel File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": "http://localhost:5000/api/paymentnotes/import"
+      },
+      "response": []
+    },
+    {
+      "name": "OpenAPI Schema",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5000/openapi/v1.json"
+      },
+      "response": []
+    }
+  ],
+  "variable": []
+}
